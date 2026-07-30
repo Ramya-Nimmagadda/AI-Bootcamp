@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Request
-from api.api.models import RAGRequest, RAGResponse, RAGUsedContext
-from api.agents.retrieval_generation import rag_pipeline_wraper
+from api.api.models import AgentRequest, AgentResponse, RAGUsedContext
+from api.agents.graph import agent_wrapper
 import logging
 
 logging.basicConfig(
@@ -14,10 +14,11 @@ rag_router = APIRouter()
 @rag_router.post("/")
 def chat(
     request:Request,
-    payload:RAGRequest
-) -> RAGResponse:
-    result = rag_pipeline_wraper(payload.query)
-    return RAGResponse(
+    payload:AgentRequest
+) -> AgentResponse:
+    result = agent_wrapper(payload.query, payload.thread_id)
+
+    return AgentResponse(
         answer=result["answer"], 
         used_context=[RAGUsedContext(**item) for item in result["used_context"]]
     )   

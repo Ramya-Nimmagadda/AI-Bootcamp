@@ -17,6 +17,7 @@ dependencies = [
     "langchain-google-vertexai>=3.2.4",
     "langchain-openai>=1.1.9",
     "langgraph>=1.2.2",
+    "langgraph-checkpoint-postgres>=3.1.0",
     "langsmith>=0.9.5",
     "matplotlib>=3.11.0",
     "openai>=2.44.0",
